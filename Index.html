@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Presensi QR Karyawan</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f4f6f9;
+      padding: 40px;
+    }
+    #reader {
+      width: 300px;
+      margin: auto;
+    }
+    .success {
+      color: green;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Scan QR Presensi</h2>
+
+<div id="reader"></div>
+<p id="result"></p>
+
+<script>
+
+const scriptURL = "https://script.googleusercontent.com/macros/echo?user_content_key=AY5xjrSIIwaLWNsrVvLglSXK0aD0Pz7BAFG2WqkljeDJlK5-SCBhXxENy4F3Ltf_1ERQe91Zp-o4xDhtDaQ2BKTjRgazwRDzAMuROUwRwAtBXJ4jiBpvy2mOkNtZjUHjSljqf5kc83yIx_qltyHtYX_z_9VSfiqfzsr_Ylwz1LFwmmckO6ZkDDH8RDaSL3tOZOnCHHa2CEPqwJiNLqG-eOqCzD4Bb5GBhq_PBbLfpfkZnkSUIUMiS0Q5XHc1uu00qxVxomwk6SGfvoIr_vUQa6hXxZ2HxjPMIw&lib=MaeK4J84emiFmT-bIBR4kd4lALVRYXqCZ";
+
+function onScanSuccess(decodedText) {
+
+  try {
+
+    let data = JSON.parse(decodedText);
+
+    let url = scriptURL +
+      "?nama=" + encodeURIComponent(data.nama) +
+      "&id=" + encodeURIComponent(data.id);
+
+    fetch(url)
+      .then(response => response.text())
+      .then(res => {
+        document.getElementById("result").innerHTML =
+          "<span class='success'>Presensi Berhasil!</span>";
+      });
+
+  } catch (err) {
+    alert("QR tidak valid!");
+  }
+
+}
+
+let scanner = new Html5QrcodeScanner(
+  "reader",
+  { fps: 10, qrbox: 250 }
+);
+
+scanner.render(onScanSuccess);
+
+</script>
+
+</body>
+</html>
